@@ -19,4 +19,4 @@ Keep this SvelteKit playground static. Simulate faults in the browser and never 
 
 Run `pnpm build` and inspect the result with `pnpm preview`. Serve `build/` with directory indexes enabled.
 
-For deployment, set `PUBLIC_SITE_URL` to the site origin (e.g. `https://example.org`) before building. This generates absolute canonical and social preview URLs, a sitemap and its entry in `robots.txt`.
+Netlify sets `PUBLIC_SITE_URL` from its primary `URL` in `netlify.toml`. For other hosts, set it to the site origin before building to generate absolute canonical and social preview URLs, a sitemap and its entry in `robots.txt`.

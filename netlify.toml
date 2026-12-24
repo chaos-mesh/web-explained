@@ -1,0 +1,3 @@
+[build]
+  command = 'PUBLIC_SITE_URL="$URL" pnpm build'
+  publish = "build"
