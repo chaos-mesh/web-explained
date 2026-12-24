@@ -63,7 +63,7 @@
         )}
       </p>
     </div>
-    <a class="launch" href={routeFor(introductoryExperiment)}>
+    <a class="launch tap-target" href={routeFor(introductoryExperiment)}>
       {t('Start your first experiment', '开始第一个实验')}
       <ArrowRight size={17} />
     </a>
@@ -240,7 +240,8 @@
     }
     .launch {
       width: 100%;
-      padding-inline: 0.45rem;
+      min-block-size: 2.5rem;
+      padding: 0.5rem;
     }
   }
 </style>

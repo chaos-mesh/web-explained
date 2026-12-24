@@ -80,14 +80,14 @@
 
 <section class="observations" aria-label={tr('Simulated metrics', '模拟指标')}>
   <div class="readings">
-    <button type="button" aria-pressed={!success} onclick={() => (success = false)}>
+    <button type="button" class="tap-target" aria-pressed={!success} onclick={() => (success = false)}>
       {#if pod}{tr('Ready pods', '就绪 Pod')} <strong>{focus.ready} / {simulation.samples[0].ready}</strong>
       {:else}{tr('Client wait', '客户端等待')}
         <strong class={focus.delayed ? (focus.success ? 'warning' : 'failed') : undefined}>
           {focus.latency} ms
         </strong>{/if}
     </button>
-    <button type="button" aria-pressed={success} onclick={() => (success = true)}>
+    <button type="button" class="tap-target" aria-pressed={success} onclick={() => (success = true)}>
       {tr('Success rate', '成功率')} <strong class={focus.success < 100 ? 'failed' : 'ok'}>{focus.success}%</strong>
     </button>
     <span class="legend">{instant ? tr('Restart window', '重启时段') : tr('Fault window', '故障时段')}</span>
@@ -223,7 +223,6 @@
   }
   .readings button {
     gap: 0.65rem;
-    position: relative;
     color: var(--text);
     font-size: 0.87rem;
     min-height: 1.7rem;
@@ -331,6 +330,18 @@
     }
     text {
       font-size: 10.5px;
+    }
+  }
+  @media (width<48rem) {
+    .observations {
+      grid-template-rows: auto minmax(7rem, 1fr);
+      padding-block-end: 0.25rem;
+    }
+  }
+  @media (width<48rem), (pointer: coarse) {
+    .readings {
+      min-block-size: 2.75rem;
+      padding-block: 0.25rem;
     }
   }
 </style>

@@ -69,7 +69,7 @@
     <div class="share-actions">
       <Clipboard text={() => link} onmanual={selectLink} />
       <a
-        class="post"
+        class="post tap-target"
         href={xIntent(link, info.title + '\n' + info.description)}
         target="_blank"
         rel="noopener noreferrer external"
@@ -152,7 +152,7 @@
     background: var(--paper);
   }
   .post {
-    min-height: max(2.5rem, var(--control-size));
+    min-height: 2.5rem;
     justify-content: center;
     border-radius: var(--radius);
     background: var(--ink);

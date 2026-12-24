@@ -165,6 +165,7 @@
       border: 0;
       padding: 0;
       margin-inline: auto;
+      font-size: 0.8125rem;
     }
     .buttons {
       gap: 0;
@@ -173,18 +174,19 @@
       margin-inline-start: 0;
     }
   }
-  @container (width<22rem) {
+  @container (width<21.25rem) {
     .stamp span {
       display: none;
     }
   }
-  @container (width<19rem) {
+  @container (width<18rem) {
     .buttons button:first-child {
       display: none;
     }
   }
   @media (width<32rem) {
     .bar {
+      min-block-size: 2.75rem;
       gap: 0.25rem;
     }
   }

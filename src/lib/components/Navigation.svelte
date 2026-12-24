@@ -323,7 +323,8 @@
   }
   @media (width<48rem) {
     h1 {
-      font-size: 1.4rem;
+      margin-block-start: 0;
+      font-size: 1.25rem;
     }
     .wide .choices {
       columns: 2 10.5rem;

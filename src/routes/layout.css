@@ -230,8 +230,11 @@ dialog::backdrop {
   :root {
     --gutter: 1rem;
     --inset: 1rem;
-    --bar: 3.375rem;
+    --bar: 3.25rem;
     --header: calc(var(--bar) + 2.75rem);
+  }
+  button.btn.primary {
+    min-block-size: 2.5rem;
   }
 }
 @media (pointer: coarse) {
@@ -240,6 +243,19 @@ dialog::backdrop {
   }
   select.select {
     font-size: 1rem;
+  }
+  /* Keep compact controls easy to tap without enlarging their visible borders. */
+  button.btn,
+  .tap-target {
+    position: relative;
+  }
+  button.btn::after,
+  .tap-target::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    block-size: var(--control-size);
+    translate: 0 -50%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -448,7 +448,12 @@
     }
     .heading {
       grid-area: heading;
-      padding-block-end: 0.95rem;
+      padding-block: 0.25rem 0.75rem;
+    }
+    .kind nav a {
+      min-block-size: var(--control-size);
+      padding-block: 0;
+      margin-block: 0;
     }
     .heading p {
       text-wrap: balance;
@@ -457,14 +462,14 @@
     .steps {
       grid-area: steps;
       display: block;
-      padding: 0.6rem var(--gutter) 0;
+      padding: 0.5rem var(--gutter) 0;
       border-top: 1px solid var(--edge);
       background: var(--surface);
     }
     .compact {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
     .compact select {
       flex: 1;
@@ -485,7 +490,7 @@
     }
     .bottom {
       grid-area: playback;
-      padding: 1rem var(--gutter);
+      padding: 0.75rem var(--gutter);
       background: var(--surface);
       border: 0;
     }

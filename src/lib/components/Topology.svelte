@@ -1,16 +1,11 @@
 <script lang="ts">
   import { useText } from '#lib/i18n/context.js'
   import { servicesZh } from '#lib/i18n/text.js'
-  import Minus from '@lucide/svelte/icons/minus'
-  import Plus from '@lucide/svelte/icons/plus'
-  import Scan from '@lucide/svelte/icons/scan'
   import Network from '@lucide/svelte/icons/network'
   import Timer from '@lucide/svelte/icons/timer'
   import CircleCheck from '@lucide/svelte/icons/circle-check'
   import TriangleAlert from '@lucide/svelte/icons/triangle-alert'
   import Info from '@lucide/svelte/icons/info'
-  import { select } from 'd3-selection'
-  import { zoom, zoomIdentity, type D3ZoomEvent } from 'd3-zoom'
   import { diagram } from '#lib/diagrams/diagram.js'
   import { bounds } from '#lib/diagrams/model.js'
   import { services, type Settings } from '#lib/lab/settings.js'
@@ -52,9 +47,6 @@
         .map((link) => [link.label, link.extra].filter(Boolean).join(' ')),
     ].join(t(', ', '、')),
   )
-  let scale = $state(1)
-  let transform = $state('')
-  let adjust: (factor: number) => void
   let phase = $derived(
     targets
       ? t('Selecting targets', '选择目标')
@@ -81,65 +73,17 @@
   ])
   let currentNote = $derived(targets ? selectionHint : point.detail)
   let within = $derived(baseLatency + delay <= settings.timeout)
-
-  function setup(svg: SVGSVGElement) {
-    const outer = select(svg)
-    const behavior = zoom<SVGSVGElement, unknown>()
-      .scaleExtent([0.75, 2.5])
-      .translateExtent([
-        [-65, -50],
-        [view.width + 65, view.height + 50],
-      ])
-      .filter((e: MouseEvent) =>
-        e.type === 'wheel' ? e.ctrlKey : e.type === 'touchstart' ? scale > 1 : e.type === 'mousedown' && e.button === 0,
-      )
-      .on('zoom', (ev: D3ZoomEvent<SVGSVGElement, unknown>) => {
-        scale = ev.transform.k
-        transform = ev.transform.toString()
-      })
-    outer.call(behavior)
-    behavior.transform(outer, zoomIdentity)
-    adjust = (factor) => {
-      if (factor) behavior.scaleBy(outer, factor)
-      else behavior.transform(outer, zoomIdentity)
-    }
-    return () => outer.on('.zoom', null)
-  }
 </script>
 
 <section id="topology" class={['scene', { delayed: point.delayed }]} aria-label={t('Service topology', '服务拓扑')}>
-  <div class="tools">
+  <div class="status">
     <span class="namespace">
       <Network size={16} />{id === 'remote-cluster' ? 'shop-' + settings.cluster : 'demo-shop'}
     </span>
     <span class={['phase', { active, ok: point.phase === 'Recovered' }]}>{phase}</span>
-    <div class="zoom-tools">
-      <button
-        type="button"
-        class="icon-button"
-        aria-label={t('Zoom out', '缩小')}
-        disabled={scale <= 0.75}
-        onclick={() => adjust(0.8)}
-      >
-        <Minus size={14} />
-      </button>
-      <button
-        type="button"
-        class="icon-button"
-        aria-label={t('Zoom in', '放大')}
-        disabled={scale >= 2.5}
-        onclick={() => adjust(1.25)}
-      >
-        <Plus size={14} />
-      </button>
-      <button type="button" class="icon-button" aria-label={t('Fit topology', '适应画布')} onclick={() => adjust(0)}>
-        <Scan size={14} />
-      </button>
-    </div>
   </div>
   <div class="drawing" bind:clientWidth={width} bind:clientHeight={height}>
     <svg
-      class={{ enlarged: scale > 1 }}
       viewBox={'0 0 ' + view.width + ' ' + view.height}
       role="img"
       aria-label={description +
@@ -150,11 +94,8 @@
               '已选择' + targets.map((i) => servicesZh[i]).join('、'),
             )
           : point.detail)}
-      {@attach setup}
     >
-      <g {transform}>
-        <Diagram {scene} {compact} {condensed} {position} {started} delayed={point.delayed} />
-      </g>
+      <Diagram {scene} {compact} {condensed} {position} {started} delayed={point.delayed} />
     </svg>
   </div>
   <!-- Stack the short phase notes in one grid cell. The tallest note reserves
@@ -195,7 +136,6 @@
     scroll-margin-block-start: var(--header);
     min-height: 0;
     min-width: 0;
-    position: relative;
     display: flex;
     flex-direction: column;
     background:
@@ -203,10 +143,9 @@
       var(--paper);
     container-type: inline-size;
   }
-  .tools,
+  .status,
   .namespace,
   .phase,
-  .zoom-tools,
   .calculation,
   .calculation > span,
   .detail,
@@ -214,14 +153,13 @@
     display: flex;
     align-items: center;
   }
-  .tools {
+  .status {
     padding-inline: var(--gutter);
     min-height: var(--bar);
     gap: 1rem;
   }
   .namespace,
-  .phase,
-  .zoom-tools {
+  .phase {
     background: var(--paper);
   }
   .namespace {
@@ -263,22 +201,6 @@
   .ok {
     color: var(--green);
   }
-  .zoom-tools {
-    margin-inline-start: auto;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-  }
-  .zoom-tools button {
-    min-inline-size: 2.25rem;
-    border-radius: 0;
-  }
-  .zoom-tools button + button {
-    border-inline-start: 1px solid var(--line);
-  }
-  .zoom-tools button:focus-visible {
-    outline-offset: -2px;
-  }
   .drawing {
     position: relative;
     flex: 1;
@@ -291,14 +213,6 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    cursor: grab;
-    touch-action: pan-y;
-  }
-  .drawing svg.enlarged {
-    touch-action: none;
-  }
-  .drawing svg:active {
-    cursor: grabbing;
   }
   .insight {
     margin: 0.25rem var(--gutter) 1rem;
@@ -376,14 +290,18 @@
     }
   }
   @container (width<30rem) {
-    .tools {
-      gap: 0.7rem;
+    .status {
+      gap: 0.75rem;
     }
     .phase {
-      padding-inline-start: 0.65rem;
+      padding-inline-start: 0.75rem;
     }
     .insight {
-      padding: 0.55rem 0.7rem;
+      padding: 0.5rem 0.75rem;
+    }
+    .detail {
+      gap: 0.5rem;
+      text-wrap: pretty;
     }
     .math {
       display: grid;
@@ -397,25 +315,7 @@
       justify-items: center;
     }
   }
-  @container (24rem<=width<27rem) {
-    .namespace :global(svg) {
-      display: none;
-    }
-    .tools {
-      gap: 0.4rem;
-    }
-    .phase {
-      padding-inline-start: 0.45rem;
-    }
-  }
   @container (width<24rem) {
-    .namespace {
-      display: none;
-    }
-    .phase {
-      border: 0;
-      padding: 0;
-    }
     .math {
       grid-template-columns: 1fr auto 1fr auto 1.1fr;
       gap: 0.34rem;
@@ -429,13 +329,26 @@
     }
   }
   @media (width<48rem) {
+    .status {
+      min-height: 2.5rem;
+    }
     .drawing {
       flex: none;
-      block-size: clamp(14.75rem, 73vw, 21rem);
+      block-size: clamp(14.75rem, min(73vw, 36svh), 21rem);
       margin-inline: 0.15rem;
     }
     .insight {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+  }
+  @media (width<48rem) and (height<46rem) {
+    .status {
+      min-height: 2rem;
+    }
+    .insight {
+      padding-block: 0.25rem;
+      font-size: 0.8rem;
+      line-height: 1.375;
     }
   }
 </style>

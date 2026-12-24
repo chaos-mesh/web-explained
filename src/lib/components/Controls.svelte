@@ -56,7 +56,7 @@
         <div class="segment">
           {#each Object.entries(field.items) as [id, label] (id)}
             {const Icon = $derived(arrows[id])}
-            <button type="button" aria-pressed={value === id} onclick={() => change(key, id)}>
+            <button type="button" class="tap-target" aria-pressed={value === id} onclick={() => change(key, id)}>
               {#if Icon}<Icon size={13} />{/if}{t(label, optionsZh[id] ?? label)}
             </button>
           {/each}
@@ -176,6 +176,9 @@
     }
   }
   @media (width<48rem) {
+    .segment button {
+      min-block-size: 2.25rem;
+    }
     .fields {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));

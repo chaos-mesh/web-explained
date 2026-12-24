@@ -166,7 +166,7 @@
   }
   @media (width<48rem) {
     .results {
-      min-block-size: 17rem;
+      min-block-size: clamp(13rem, 100svh - var(--header) - 25rem, 17rem);
     }
   }
 </style>

@@ -370,4 +370,12 @@
       display: block;
     }
   }
+  @media (width<48rem) and (height<41rem) {
+    .masthead {
+      position: static;
+    }
+    .shell > :global(main) {
+      --header: 0px;
+    }
+  }
 </style>

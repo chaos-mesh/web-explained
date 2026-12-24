@@ -61,6 +61,7 @@
   let point = $derived(shop.samples[stage.time])
   let playback = $state<boolean>()
   let playing = $derived(playback ?? !prefersReducedMotion.current)
+  const playbackLabel = $derived(playing ? t('Pause example', '暂停演示') : t('Play example', '播放演示'))
   let visible = $state(typeof document === 'undefined' || !document.hidden)
   let running = $derived(visible && playing)
 
@@ -140,12 +141,14 @@
   <figure id="shop">
     <div class="toolbar">
       <span><Network size={16} />{namespace}</span>
-      <button class="btn" type="button" onclick={() => (playback = !playing)}>
+      <button class="btn" type="button" aria-label={playbackLabel} onclick={() => (playback = !playing)}>
         {#if playing}
-          <Pause size={13} fill="currentColor" />{t('Pause example', '暂停演示')}
+          <Pause size={13} fill="currentColor" />
         {:else}
-          <Play size={13} fill="currentColor" />{t('Play example', '播放演示')}
+          <Play size={13} fill="currentColor" />
         {/if}
+        <span class="full">{playbackLabel}</span>
+        <span class="short">{playing ? t('Pause', '暂停') : t('Play', '播放')}</span>
       </button>
     </div>
     <ShopIllustration
@@ -314,7 +317,7 @@
     --pad: clamp(0.875rem, 1.5vw, 1.25rem);
   }
   .toolbar,
-  .toolbar span,
+  .toolbar > span,
   .reading,
   .reading span {
     display: flex;
@@ -325,7 +328,7 @@
     gap: 0.5rem;
     padding: 1rem var(--pad) 0;
   }
-  .toolbar span {
+  .toolbar > span {
     gap: 0.6rem;
     background: var(--paper);
     font: 0.825rem var(--mono);
@@ -428,7 +431,18 @@
     }
     .short {
       display: inline;
+    }
+    li .short {
       font-weight: 500;
+    }
+    .toolbar {
+      padding-block-start: 0.75rem;
+    }
+    .toolbar button {
+      min-block-size: 2rem;
+      min-inline-size: 4.75rem;
+      padding-inline: 0.5rem;
+      gap: 0.375rem;
     }
     .number {
       width: 1.25rem;
@@ -457,12 +471,11 @@
     li button {
       gap: 0.375rem;
     }
-    .toolbar button {
-      min-inline-size: 8rem;
-      padding-inline: 0.5rem;
-    }
   }
   @media (width<23.5rem) {
+    li {
+      flex: 1;
+    }
     li button {
       flex-direction: column;
       justify-content: center;
