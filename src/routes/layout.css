@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes:
+    light --default,
+    dark;
+  include: button, select;
+  logs: false;
+}
+
+@font-face {
+  font-family: 'Open Sans Variable';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Match the light and dark Joy UI palettes used in Chaos Dashboard. */
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --surface: #fbfcfe;
+  --soft: #f0f4f8;
+  --edge: #cfd8e2;
+  --line: #dde7ee;
+  --ink: #171a1c;
+  --text: #32383e;
+  --muted: #555e68;
+  --quiet: #596675;
+  --accent: #0b6bcb;
+  --primary: #0b6bcb;
+  --primary-hover: #185ea5;
+  --tint: #e3effb;
+  --accent-text: #12467b;
+  --pale: #97c3f0;
+  --green: #1f7a1f;
+  --warning: #8a4b08;
+  --warning-bg: #fff8e8;
+  --danger: #c41c1c;
+  --alert-bg: #fef6f6;
+  --font-sans: 'Open Sans Variable', 'Open Sans', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --bar: 3.75rem;
+  --header: var(--bar);
+  --gutter: clamp(1rem, 1.6vw, 1.5rem);
+  --inset: clamp(0.875rem, 1.2vw, 1.125rem);
+  --control-size: calc(8 * var(--spacing));
+  --radius: calc(2 * var(--spacing));
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0b0d0e;
+  --surface: #171a1c;
+  --soft: #232930;
+  --edge: #424b54;
+  --line: #32383e;
+  --ink: #fbfcfe;
+  --text: #dde7ee;
+  --muted: #c2ccd5;
+  --quiet: #9fa6ad;
+  --accent: #97c3f0;
+  --tint: #0a2744;
+  --accent-text: #c7dff7;
+  --pale: #185ea5;
+  --green: #a1e8a1;
+  --warning: #fbcf74;
+  --warning-bg: #35240e;
+  --danger: #f7a2a2;
+  --alert-bg: #430a0a;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+body {
+  font-size: 0.875rem;
+}
+code,
+pre,
+kbd,
+time {
+  font-family: var(--mono);
+}
+button:enabled,
+select,
+summary,
+input[type='range'] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button,
+a,
+select,
+input {
+  touch-action: manipulation;
+}
+a,
+button {
+  transition:
+    background-color 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+button,
+select {
+  font-family: inherit;
+}
+svg {
+  display: block;
+  flex: none;
+}
+.lucide {
+  stroke-width: 1.75;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.icon-button,
+.action,
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  min-block-size: var(--control-size);
+  background: transparent;
+  color: var(--text);
+  font: 400 0.844rem/1.3 var(--font-sans);
+  white-space: nowrap;
+}
+.icon-button {
+  inline-size: var(--control-size);
+  flex: none;
+}
+.action {
+  padding-inline: 0.5rem;
+}
+button.btn {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--edge);
+  height: auto;
+  box-shadow: none;
+  text-shadow: none;
+  background: var(--paper);
+}
+.action:not(:disabled):hover,
+.icon-button:enabled:hover,
+button.btn:enabled:hover {
+  background: var(--soft);
+}
+button.btn.primary {
+  font-weight: 500;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+button.btn.primary:enabled:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+select.select {
+  width: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font: 400 0.85rem/1.35 var(--font-sans);
+  border-radius: var(--radius);
+  border: 1px solid var(--edge);
+  box-shadow: none;
+  padding-inline: 0.75rem 1.75rem;
+  min-height: max(2.25rem, var(--control-size));
+  height: auto;
+  text-overflow: ellipsis;
+}
+select.select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+dialog {
+  padding: 1.25rem;
+  border-radius: 0.8rem;
+  margin: auto;
+  width: min(94vw, 32rem);
+  max-height: 90dvh;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #07193133;
+  border: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgb(11 13 14/0.32);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  block-size: var(--bar);
+  gap: 0.5rem;
+  padding-inline: var(--inset);
+  flex: none;
+}
+.panel-heading h2 {
+  font-size: 0.97rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.panel-heading > svg {
+  color: var(--muted);
+}
+@media (width>=48rem) and (height<=50rem) {
+  :root {
+    --bar: clamp(3.25rem, 10dvh - 1.25rem, 3.75rem);
+  }
+}
+@media (width<48rem) {
+  :root {
+    --gutter: 1rem;
+    --inset: 1rem;
+    --bar: 3.375rem;
+    --header: calc(var(--bar) + 2.75rem);
+  }
+}
+@media (pointer: coarse) {
+  :root {
+    --control-size: calc(11 * var(--spacing));
+  }
+  select.select {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
