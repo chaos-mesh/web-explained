@@ -20,3 +20,9 @@ Keep this SvelteKit playground static. Simulate faults in the browser and never 
 Run `pnpm build` and inspect the result with `pnpm preview`. Serve `build/` with directory indexes enabled.
 
 Netlify sets `PUBLIC_SITE_URL` from its primary `URL` in `netlify.toml`. For other hosts, set it to the site origin before building to generate absolute canonical and social preview URLs, a sitemap and its entry in `robots.txt`.
+
+## Commits, pull requests, and changelog
+
+- Summarize the main change in a short commit subject. Omit the body unless the reason needs explanation.
+- In PR descriptions, briefly explain the problem and what changed. Include only essential technical details and any required validation summary. Leave debugging history, local test details, commands, and logs out of the PR.
+- Keep changelog entries short. Focus on user-visible changes and essential compatibility or upgrade notes. For changes merged via PRs, end each entry with Markdown links to all relevant PRs.
